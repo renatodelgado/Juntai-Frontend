@@ -62,7 +62,7 @@ const plans = [
       'Tudo do Investidor Free',
       'Filtros salvos, listas e comparação',
       'Alertas e exportação',
-      'Até 10 análises preliminares/mês',
+      'Até 10 análises preliminares de risco/mês',
       'Franquia mensal sem acúmulo',
     ],
     status: 'Assinatura futura',
