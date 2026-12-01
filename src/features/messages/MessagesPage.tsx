@@ -91,6 +91,9 @@ function MessagesScreen({ user }: { user: AuthUser }) {
   const [attempt, setAttempt] = useState(0);
   const [threadAttempt, setThreadAttempt] = useState(0);
   const timeline = useRef<HTMLDivElement>(null);
+  const nearBottom = useRef(true);
+  const seenMessages = useRef<Set<string> | null>(null);
+  const [announcement, setAnnouncement] = useState('');
   const selectedRef = useRef(selected);
   useEffect(() => {
     selectedRef.current = selected;
@@ -215,10 +218,20 @@ function MessagesScreen({ user }: { user: AuthUser }) {
     };
   }, [selected, threadAttempt]);
   useEffect(() => {
-    timeline.current?.scrollTo({ top: timeline.current.scrollHeight });
-  }, [messages.length, selected]);
+    if (threadLoading || !selected) return;
+    const previous = seenMessages.current;
+    const incoming = previous
+      ? messages.filter((message) => !previous.has(message.id) && message.remetenteId !== user.id)
+      : [];
+    if (incoming.length) setAnnouncement(`Nova mensagem: ${incoming[incoming.length - 1]!.conteudo}`);
+    seenMessages.current = new Set(messages.map((message) => message.id));
+    if (nearBottom.current) timeline.current?.scrollTo({ top: timeline.current.scrollHeight });
+  }, [messages, selected, threadLoading, user.id]);
   const conversation = conversations.find((c) => c.usuarioId === selected);
   function choose(usuarioId: string | null) {
+    nearBottom.current = true;
+    seenMessages.current = null;
+    setAnnouncement('');
     setScheduling(false);
     selectedRef.current = usuarioId;
     setSelected(usuarioId);
@@ -360,7 +373,7 @@ function MessagesScreen({ user }: { user: AuthUser }) {
                     <S.ConversationItem
                       key={c.conversaId}
                       aria-current={selected === c.usuarioId}
-                      aria-label={`Conversa com ${c.nome}`}
+                      aria-label={`Conversa com ${c.nome}, ${c.naoLidas} mensagens não lidas. ${c.enviadaPorMim ? 'Você: ' : ''}${c.ultimaMensagem ?? 'Nenhuma mensagem'}${c.ultimaMensagemEm ? `, ${dateTime(c.ultimaMensagemEm)}` : ''}`}
                       onClick={() => choose(c.usuarioId)}
                     >
                       <Avatar person={c} />
@@ -444,8 +457,13 @@ function MessagesScreen({ user }: { user: AuthUser }) {
                         </Button>
                       )}
                   </header>
+                  <p className="sr-only" role="status" aria-atomic="true">{announcement}</p>
                   <S.Timeline
                     ref={timeline}
+                    onScroll={(event) => {
+                      const element = event.currentTarget;
+                      nearBottom.current = element.scrollHeight - element.scrollTop - element.clientHeight < 80;
+                    }}
                     aria-label="Histórico da conversa"
                     aria-busy={threadLoading}
                   >

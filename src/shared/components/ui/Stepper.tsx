@@ -78,7 +78,7 @@ const StepButton = styled.button<{ $active: boolean; $complete: boolean }>`
   border-radius: ${({ theme }) => theme.radii.input};
   background: ${({ $active, theme }) => ($active ? theme.colors.accentSoft : 'transparent')};
   color: ${({ $active, $complete, theme }) => ($active || $complete ? theme.colors.accentStrong : theme.colors.muted)};
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: ${({ $active }) => ($active ? 700 : 500)};
   cursor: pointer;
   &:disabled {

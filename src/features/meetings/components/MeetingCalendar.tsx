@@ -29,7 +29,7 @@ export function MeetingCalendar({
   return (
     <S.Calendar aria-label="Calendário de reuniões">
       <header>
-        <h2>
+        <h2 aria-live="polite" aria-atomic="true">
           {mode === 'week'
             ? `Semana de ${start.split('-').reverse().join('/')}`
             : new Date(`${first}T12:00:00-03:00`).toLocaleDateString('pt-BR', {
@@ -94,7 +94,7 @@ export function MeetingCalendar({
                 <button
                   className="event"
                   key={meeting.id}
-                  aria-label={`${meeting.time} ${meeting.title}`}
+                  aria-label={`${meeting.title}, ${day.split('-').reverse().join('/')}, às ${meeting.time}`}
                   onClick={() => onSelect(meeting)}
                 >
                   <span>{meeting.time}</span>

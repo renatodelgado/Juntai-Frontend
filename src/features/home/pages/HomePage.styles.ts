@@ -11,7 +11,7 @@ export const Landing = styled.div`
     --line: #e8e3f2;
     --shape: #f5c7bd;
     --soft: #ede9f9;
-    --closing: #e6655e;
+    --closing: #a83c36;
     --closing-ink: #fff;
   }
   &,
@@ -419,7 +419,6 @@ export const Landing = styled.div`
     margin: 12px 0;
   }
   .closing p {
-    opacity: 0.8;
     max-width: 620px;
   }
   .footer {

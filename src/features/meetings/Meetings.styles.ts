@@ -171,7 +171,7 @@ export const MeetingCard = styled(SharedCard)<{ $soon?: boolean }>`
   }
   .time small {
     display: block;
-    font-size: 11px;
+    font-size: 0.875rem;
     color: ${({ theme }) => theme.colors.appMuted};
   }
   .person {
@@ -334,7 +334,7 @@ export const Calendar = styled.section`
     }
     .event {
       padding: 5px 3px;
-      font-size: 10px;
+      font-size: 0.875rem;
       min-height: 44px;
     }
     .event .subject {
